@@ -29,7 +29,7 @@
    <button type="button" class="ink" id="bsearch">Buscar</button>
    <div class="status" id="status" hidden><span class="spin"></span><span id="stxt"></span></div>
    <div class="row2"><button type="button" class="link" id="hand">Cargar a mano</button><button type="button" class="link" id="bphoto">Leer código desde una foto</button></div>
-   <input type="file" id="photoin" accept="image/*" capture="environment" hidden>
+   <input type="file" id="photoin" accept="image/*" hidden>
   </div>
  </div>
 </header>
@@ -47,20 +47,26 @@
    <div id="revcov"></div>
    <div><h2 id="revtitle">Revisá y guardá</h2><a id="src" hidden></a></div>
   </div>
-  <div class="phrow"><button type="button" class="out" id="bown">Usar mi propia foto de tapa</button><button type="button" class="out" id="bnoph" hidden>Quitar mi foto</button></div>
-  <input type="file" id="ownin" accept="image/*" capture="environment" hidden>
+  <a class="ytm" id="ytm" href="https://music.youtube.com/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ff0033"/><circle cx="12" cy="12" r="6.2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M10.3 9.4v5.2l4.3-2.6z" fill="#fff"/></svg>Escuchar en YouTube Music</a>
+  <div class="pbox" id="pbox">
+   <div class="phead"><h3>Valor en Discogs</h3><button type="button" class="link" id="bprice">Actualizar precio</button></div>
+   <div class="pgrid"><div><small>Bajo</small><b id="pb">—</b></div><div><small>Mediano</small><b id="pm">—</b></div><div><small>Alto</small><b id="ph">—</b></div></div>
+   <p class="pline" id="pest"></p>
+   <p class="pline" id="pmin"></p>
+   <p class="pnote" id="pmsg"></p>
+  </div>
   <form class="fields" id="form">
    <label class="full">Artista<input id="f_artista" autocomplete="off"></label>
    <label class="full">Título<input id="f_titulo" autocomplete="off"></label>
+   <label class="full">Estado del disco<select id="f_estado"><option value="">Sin indicar</option><option value="M">Nuevo / sellado (M)</option><option value="NM">Casi nuevo (NM)</option><option value="VG+">Muy bueno + (VG+)</option><option value="VG">Muy bueno (VG)</option><option value="G+">Bueno + (G+)</option><option value="G">Bueno (G)</option><option value="F">Regular (F)</option><option value="P">Malo (P)</option></select></label>
    <label>Formato<select id="f_formato"><option>CD</option><option>Vinilo</option><option>Cassette</option><option>Otro</option></select></label>
    <label>Año<input id="f_anio" inputmode="numeric" autocomplete="off"></label>
    <label>Sello<input id="f_sello" autocomplete="off"></label>
    <label>Nº de catálogo<input id="f_catalogo" autocomplete="off"></label>
    <label>Código de barras<input id="f_codigo_barras" inputmode="numeric" autocomplete="off"></label>
    <label>País<input id="f_pais" autocomplete="off"></label>
-   <label>Género<input id="f_genero" autocomplete="off"></label>
-   <label>Estado<select id="f_estado"><option value="">Sin indicar</option><option>Sellado</option><option>Excelente</option><option>Muy bueno</option><option>Bueno</option><option>Regular</option></select></label>
-   <label class="full">Notas<textarea id="f_notas" rows="2"></textarea></label>
+   <label class="full">Género<input id="f_genero" autocomplete="off"></label>
+   <label class="full">Notas y observaciones<textarea id="f_notas" rows="4" placeholder="Ej.: tapa con desgaste en el borde, incluye inserto, firmado, dónde lo compré…"></textarea></label>
   </form>
   <div class="row">
    <button type="button" class="acc" id="save">Guardar</button>
@@ -75,6 +81,13 @@
   <h2>Tu colección <span id="cnt"></span></h2>
   <button type="button" class="acc" id="xlsx">Exportar a Excel</button>
  </div>
+ <section class="card sum" aria-labelledby="sumt">
+  <div class="phead"><h3 id="sumt">Resumen y valor total</h3></div>
+  <div class="scroll"><table class="sumtab"><thead><tr><th>Formato</th><th>Cant.</th><th>Bajo</th><th>Mediano</th><th>Alto</th></tr></thead><tbody id="sumbody"></tbody><tfoot id="sumfoot"></tfoot></table></div>
+  <p class="pnote" id="sumnote"></p>
+  <button type="button" class="out" id="bprices">Actualizar precios de la colección</button>
+  <p class="pnote" id="pstat"></p>
+ </section>
  <div class="tools">
   <input id="q" type="search" placeholder="Buscar artista, disco, sello, código…" aria-label="Buscar en la colección" autocomplete="off">
   <div class="chips" id="chips"><button type="button" data-f="Todos">Todos</button><button type="button" data-f="CD">CD</button><button type="button" data-f="Vinilo">Vinilos</button><button type="button" data-f="Cassette">Cassettes</button></div>
@@ -95,8 +108,9 @@
 
 <div class="dlg" id="set" role="dialog" aria-modal="true" aria-labelledby="sett" hidden><div class="dbox">
  <h2 id="sett">Ajustes</h2>
- <p class="small">La app busca los discos en MusicBrainz, una base gratuita. Si además cargás una clave personal de Discogs (también gratis), busca primero en Discogs, que suele tener más ediciones argentinas.</p>
- <p class="small">Para sacarla: entrá a discogs.com con tu cuenta, abrí Settings › Developers y tocá «Generate new token». Copiala y pegala acá.</p>
+ <p class="small">Con tu clave personal de Discogs (gratis), la app busca primero en Discogs y trae los precios de cada disco. Sin clave, busca solo en MusicBrainz y no muestra precios.</p>
+ <p class="small"><b>1.</b> Entrá a discogs.com con tu cuenta, abrí Settings › Developers y tocá «Generate new token». Copiala y pegala acá.</p>
+ <p class="small"><b>2.</b> Para los precios bajo, mediano y alto, Discogs pide que completes una vez Settings › Seller Settings (no hace falta vender nada). Ahí elegí la moneda: los precios llegan en esa moneda.</p>
  <label class="small" for="tok">Clave de Discogs (opcional)</label>
  <input id="tok" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pegá tu clave acá">
  <div class="row"><button type="button" class="acc" id="setok">Guardar</button><button type="button" class="out" id="setno">Cerrar</button></div>

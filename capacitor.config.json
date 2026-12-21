@@ -1,0 +1,9 @@
+{
+  "appId": "ar.micoleccion.discos",
+  "appName": "Mi Colección",
+  "webDir": "www",
+  "android": {
+    "adjustMarginsForEdgeToEdge": "auto",
+    "backgroundColor": "#2340d8"
+  }
+}
