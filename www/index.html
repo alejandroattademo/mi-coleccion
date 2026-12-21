@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Mi Colección</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div><h1>Mi colección</h1><p class="stats" id="stats"></p></div>
+   <svg class="disc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#111"/><g fill="none" stroke="#fff" stroke-opacity=".16"><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="36"/><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="24"/></g><path d="M50 6a44 44 0 0 1 38 22" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="16" fill="#ff6b2c"/><circle cx="50" cy="50" r="2.5" fill="#fff"/></svg>
+  </div>
+  <div class="scan">
+   <p class="lbl" id="fmtl">¿Qué vas a cargar?</p>
+   <div class="seg" role="group" aria-labelledby="fmtl"><button type="button" data-fmt="CD">CD</button><button type="button" data-fmt="Vinilo">Vinilo</button><button type="button" data-fmt="Cassette">Cassette</button></div>
+   <button type="button" class="acc big" id="bscan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 8v8M10 8v8M12.5 8v8M15 8v8M17 8v8" stroke="currentColor" stroke-width="1.6"/></svg>Escanear código de barras</button>
+   <label class="sw"><input type="checkbox" id="seguido"><span>Escanear seguido: después de guardar, se abre otra vez el escáner</span></label>
+   <div class="or">o buscá a mano</div>
+   <div class="srch">
+    <input id="qcode" inputmode="numeric" placeholder="Código de barras" aria-label="Código de barras" autocomplete="off">
+    <input id="qart" placeholder="Artista" aria-label="Artista" autocomplete="off">
+    <input id="qtit" placeholder="Título del disco" aria-label="Título del disco" autocomplete="off" enterkeyhint="search">
+   </div>
+   <button type="button" class="ink" id="bsearch">Buscar</button>
+   <div class="status" id="status" hidden><span class="spin"></span><span id="stxt"></span></div>
+   <div class="row2"><button type="button" class="link" id="hand">Cargar a mano</button><button type="button" class="link" id="bphoto">Leer código desde una foto</button></div>
+   <input type="file" id="photoin" accept="image/*" capture="environment" hidden>
+  </div>
+ </div>
+</header>
+
+<section class="wrap res" id="res" hidden>
+ <div class="rhead"><h2>Elegí la edición</h2><button type="button" class="link" id="resclose">Cerrar</button></div>
+ <p class="msg" id="resmsg"></p>
+ <ul class="list" id="reslist"></ul>
+ <button type="button" class="out" id="resnone">No está en la lista: cargar a mano</button>
+</section>
+
+<section class="wrap revs" id="rev" hidden>
+ <div class="card">
+  <div class="revhead">
+   <div id="revcov"></div>
+   <div><h2 id="revtitle">Revisá y guardá</h2><a id="src" hidden></a></div>
+  </div>
+  <div class="phrow"><button type="button" class="out" id="bown">Usar mi propia foto de tapa</button><button type="button" class="out" id="bnoph" hidden>Quitar mi foto</button></div>
+  <input type="file" id="ownin" accept="image/*" capture="environment" hidden>
+  <form class="fields" id="form">
+   <label class="full">Artista<input id="f_artista" autocomplete="off"></label>
+   <label class="full">Título<input id="f_titulo" autocomplete="off"></label>
+   <label>Formato<select id="f_formato"><option>CD</option><option>Vinilo</option><option>Cassette</option><option>Otro</option></select></label>
+   <label>Año<input id="f_anio" inputmode="numeric" autocomplete="off"></label>
+   <label>Sello<input id="f_sello" autocomplete="off"></label>
+   <label>Nº de catálogo<input id="f_catalogo" autocomplete="off"></label>
+   <label>Código de barras<input id="f_codigo_barras" inputmode="numeric" autocomplete="off"></label>
+   <label>País<input id="f_pais" autocomplete="off"></label>
+   <label>Género<input id="f_genero" autocomplete="off"></label>
+   <label>Estado<select id="f_estado"><option value="">Sin indicar</option><option>Sellado</option><option>Excelente</option><option>Muy bueno</option><option>Bueno</option><option>Regular</option></select></label>
+   <label class="full">Notas<textarea id="f_notas" rows="2"></textarea></label>
+  </form>
+  <div class="row">
+   <button type="button" class="acc" id="save">Guardar</button>
+   <button type="button" class="out" id="discard">Descartar</button>
+   <button type="button" class="out danger" id="del" hidden>Borrar</button>
+  </div>
+ </div>
+</section>
+
+<main class="wrap col">
+ <div class="colhead">
+  <h2>Tu colección <span id="cnt"></span></h2>
+  <button type="button" class="acc" id="xlsx">Exportar a Excel</button>
+ </div>
+ <div class="tools">
+  <input id="q" type="search" placeholder="Buscar artista, disco, sello, código…" aria-label="Buscar en la colección" autocomplete="off">
+  <div class="chips" id="chips"><button type="button" data-f="Todos">Todos</button><button type="button" data-f="CD">CD</button><button type="button" data-f="Vinilo">Vinilos</button><button type="button" data-f="Cassette">Cassettes</button></div>
+ </div>
+ <p class="msg" id="msg">Cargando tu colección…</p>
+ <ul class="list" id="list"></ul>
+ <button type="button" class="out" id="more" hidden>Ver más</button>
+ <div class="extra">
+  <button type="button" class="out" id="bbak">Copia de seguridad</button>
+  <button type="button" class="out" id="bimp">Restaurar o importar</button>
+  <button type="button" class="out" id="bset">Ajustes</button>
+ </div>
+ <input type="file" id="impin" accept=".json,.xlsx,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+ <p class="note">Tu colección se guarda en este teléfono. Si desinstalás la app se borra, así que hacé una copia de seguridad cada tanto y guardala en Drive o mandátela por mail.</p>
+</main>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt" hidden><div class="dbox"><p id="dlgt"></p><div class="row" id="dlgb"></div></div></div>
+
+<div class="dlg" id="set" role="dialog" aria-modal="true" aria-labelledby="sett" hidden><div class="dbox">
+ <h2 id="sett">Ajustes</h2>
+ <p class="small">La app busca los discos en MusicBrainz, una base gratuita. Si además cargás una clave personal de Discogs (también gratis), busca primero en Discogs, que suele tener más ediciones argentinas.</p>
+ <p class="small">Para sacarla: entrá a discogs.com con tu cuenta, abrí Settings › Developers y tocá «Generate new token». Copiala y pegala acá.</p>
+ <label class="small" for="tok">Clave de Discogs (opcional)</label>
+ <input id="tok" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pegá tu clave acá">
+ <div class="row"><button type="button" class="acc" id="setok">Guardar</button><button type="button" class="out" id="setno">Cerrar</button></div>
+</div></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
