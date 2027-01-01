@@ -1,23 +1,25 @@
 # Mi Colección
 
-App Android para catalogar discos: vinilos, CD y cassettes. Escanea el código de barras, completa los datos y exporta la colección a Excel.
+**English** · [Español](README.es.md)
 
-## Funciones
+Android app for cataloging records: vinyl, CDs and cassettes. It scans the barcode, fills in the details and exports the collection to Excel. The app interface is in Spanish.
 
-- **Escáner** de códigos de barras con la cámara.
-- **Datos automáticos** desde MusicBrainz y, de forma opcional, Discogs.
-- **Precios** sugeridos por Discogs según el estado del disco, con totales por formato.
-- **Exportación a Excel** con un resumen que se recalcula solo.
-- **Copia de seguridad** e importación desde JSON o Excel.
-- **Enlace a YouTube Music** para escuchar cada disco.
+## Features
 
-## Tecnologías
+- **Barcode scanner** using the camera.
+- **Automatic details** from MusicBrainz and, optionally, Discogs.
+- **Suggested prices** from Discogs based on the record's condition, with totals by format.
+- **Excel export** with a summary that recalculates itself.
+- **Backup** and import from JSON or Excel.
+- **YouTube Music link** to listen to each record.
 
-JavaScript, HTML y CSS, Capacitor 7, ML Kit, ZXing y SheetJS. Usa las API de MusicBrainz, Cover Art Archive y Discogs.
+## Built with
 
-## Compilar
+JavaScript, HTML and CSS, Capacitor 7, ML Kit, ZXing and SheetJS. It uses the MusicBrainz, Cover Art Archive and Discogs APIs.
 
-Hace falta Node.js 20 o posterior, JDK 21 y el SDK de Android 35.
+## Building
+
+You need Node.js 20 or later, JDK 21 and the Android 35 SDK.
 
 ```bash
 npm install
@@ -25,19 +27,19 @@ npx cap sync android
 cd android && ./gradlew assembleDebug
 ```
 
-Para una APK de producción se necesita una llave propia y el archivo `android/keystore.properties`, que no se incluyen.
+A release APK requires your own signing key and the `android/keystore.properties` file, which are not included.
 
-## Clave de Discogs
+## Discogs key
 
-Los precios necesitan una clave personal de Discogs, que se carga en Ajustes y se guarda en el teléfono. El repositorio no contiene ninguna.
+Prices require a personal Discogs key, which is entered in Settings and stored on the phone. The repository does not contain one.
 
-## Limitaciones
+## Limitations
 
-- Discogs no ofrece por su API el historial de ventas. La app muestra precios sugeridos, no precios de venta reales.
-- La colección se guarda en el teléfono. Conviene hacer copias de seguridad.
+- Discogs does not offer sales history through its API. The app shows suggested prices, not actual sale prices.
+- The collection is stored on the phone. Regular backups are recommended.
 
-## Cómo se hizo
+## How it was made
 
-La desarrollé con Claude, de Anthropic, que escribió el código. Yo definí la idea, las funciones y los cambios de cada versión.
+I developed it with Claude, by Anthropic, which wrote the code. I defined the idea, the features and the changes in each version.
 
-El detalle está en [CHANGELOG.md](CHANGELOG.md).
+See [CHANGELOG.md](CHANGELOG.md) for details (in Spanish).
