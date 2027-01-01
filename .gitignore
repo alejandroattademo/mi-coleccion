@@ -1,0 +1,15 @@
+node_modules/
+
+# Llave de firma: nunca se sube
+*.jks
+*.keystore
+keystore.properties
+
+# Binarios: van en Releases
+*.apk
+*.aab
+
+# Editor y sistema
+.idea/
+*.iml
+.DS_Store
